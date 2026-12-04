@@ -1,5 +1,6 @@
 import { Phone, MessageSquare } from "lucide-react";
 import { business, smsBody, smsHref } from "@/lib/business";
+import { FocusClearance } from "./FocusClearance";
 
 /** Phones only: [Call] [Text] [Plan My First Lesson], 56px plus the safe area. */
 export function StickyBar() {
@@ -28,6 +29,7 @@ export function StickyBar() {
           Plan My First Lesson
         </button>
       </div>
+      <FocusClearance />
     </div>
   );
 }
