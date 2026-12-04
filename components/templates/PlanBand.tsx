@@ -3,7 +3,7 @@ import type { Skill } from "@/lib/finder";
 import { business, smsBody, smsHref } from "@/lib/business";
 import { PlanButton } from "@/components/ui/PlanButton";
 
-/** The "Plan this" band near the end of every inner page. Opens the planner pre-selected. */
+/** The "Plan this" band (spec 4a) near the end of every inner page. Opens the planner pre-selected. */
 export function PlanBand({ plan, title, text }: { plan?: Skill; title: string; text: React.ReactNode }) {
   return (
     <section aria-labelledby="planband-title" className="plank on-board">
@@ -14,15 +14,18 @@ export function PlanBand({ plan, title, text }: { plan?: Skill; title: string; t
           </h2>
           <div className="mt-4 max-w-prose text-lead text-board-muted">{text}</div>
         </div>
-        <div className="flex flex-wrap gap-3 lg:justify-end">
-          <PlanButton plan={plan ?? ""} className="btn btn-primary on-board shadow-[inset_0_0_0_1px_oklch(95.3%_0.013_86.8/0.35)]">
-            Plan this
+        <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap lg:justify-end">
+          <PlanButton
+            plan={plan ?? ""}
+            className="btn btn-primary on-board col-span-2 justify-center shadow-[inset_0_0_0_1px_oklch(95.3%_0.013_86.8/0.35)]"
+          >
+            Plan My First Lesson
           </PlanButton>
-          <a href={business.phone.tel} className="btn btn-ghost-light on-board">
+          <a href={business.phone.tel} aria-label={`Call ${business.phone.display}`} className="btn btn-ghost-light on-board justify-center">
             <Phone size={18} strokeWidth={1.75} aria-hidden="true" />
-            Call {business.phone.display}
+            Call<span className="hidden sm:inline"> {business.phone.display}</span>
           </a>
-          <a href={smsHref(smsBody.general)} className="btn btn-ghost-light on-board">
+          <a href={smsHref(smsBody.general)} className="btn btn-ghost-light on-board justify-center">
             <MessageSquare size={18} strokeWidth={1.75} aria-hidden="true" />
             Text
           </a>

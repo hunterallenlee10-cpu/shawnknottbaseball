@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { business, smsBody, smsHref } from "@/lib/business";
+import { business, keepTogether, smsBody, smsHref } from "@/lib/business";
 import { photos } from "@/lib/photos";
 import { pages, PROGRAM_PAGES, NAV_PAGES } from "@/lib/pages";
 import { IS_LIVE } from "@/lib/site";
@@ -20,7 +20,7 @@ export function Footer() {
             <div>
               <p className="font-display text-h3 font-extrabold">{business.legalName}</p>
               <p className="text-ink-muted">
-                {business.location.display} · {business.location.county}
+                {business.location.display} · {keepTogether(business.location.county)}
               </p>
             </div>
           </div>

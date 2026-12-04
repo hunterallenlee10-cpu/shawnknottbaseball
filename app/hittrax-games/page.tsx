@@ -19,6 +19,7 @@ export default function HitTraxPage() {
   return (
     <InnerPage
       page="hittrax"
+      split
       photoPosition="object-[50%_20%]"
       intro={
         <p>

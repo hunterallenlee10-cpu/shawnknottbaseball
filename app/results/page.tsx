@@ -17,7 +17,7 @@ export default function ResultsPage() {
       intro={
         <p>
           Reviews from baseball and softball families across Southern Maryland, word for word from {business.owner}
-          &rsquo;s testimonials page, with the towns, teams and levels they gave. Pitching, hitting and Arm Care Plus.
+          &rsquo;s website, with the towns, teams and levels they gave. Pitching, hitting and Arm Care Plus.
         </p>
       }
       faqs={resultsFaqs}
@@ -36,7 +36,7 @@ export default function ResultsPage() {
                 {business.reviews.facebookShort}
               </p>
               <p className="mt-2 text-ink-muted">
-                From the SKB testimonials page. No dates are published, so none are shown.{" "}
+                From the SKB testimonials, Arm Care Plus and home pages. No dates are published, so none are shown.{" "}
                 <ExternalLink href={business.links.facebook}>See the Facebook page</ExternalLink>
               </p>
             </div>

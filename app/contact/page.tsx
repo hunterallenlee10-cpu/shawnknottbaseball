@@ -45,9 +45,16 @@ export default function ContactPage() {
                 <span className="min-w-0">
                   <span className="block text-label font-semibold tracking-[0.08em] text-trim uppercase">{t.label}</span>
                   <span
-                    className={`mt-1 block text-ink ${t.label === "Email" ? "text-lead font-semibold [overflow-wrap:anywhere]" : "font-display text-h3 font-extrabold"}`}
+                    className={`mt-1 block text-ink ${t.label === "Email" ? "text-lead font-semibold" : "font-display text-h3 font-extrabold"}`}
                   >
-                    {t.value}
+                    {t.label === "Email" ? (
+                      <>
+                        {t.value.split("@")[0]}
+                        <wbr />@{t.value.split("@")[1]}
+                      </>
+                    ) : (
+                      t.value
+                    )}
                   </span>
                   <span className="mt-1 block text-ink-muted">{t.note}</span>
                 </span>
@@ -58,48 +65,48 @@ export default function ContactPage() {
       </section>
 
       <section aria-labelledby="plan-inline-title" className="section">
-        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-          <div>
+        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-x-16 lg:gap-y-10">
+          <div className="lg:col-start-1 lg:row-start-1">
             <SectionHead
-              id="plan-inline-title"
-              eyebrow="Plan My First Lesson"
-              title="Three taps, then one text."
-              lead={
-                <p>
-                  Pick the player&rsquo;s age, the skill and what is going on. The plan goes to Coach Shawn as a text from
-                  your phone. Nothing is sent until you hit send.
-                </p>
-              }
-            />
-            <div className="mt-10 card overflow-hidden">
-              <div className="relative aspect-[4/3]">
-                <Photo name="barnExterior" fill sizes="(min-width: 1024px) 520px, 100vw" quality={75} className="object-cover" />
-              </div>
-              <div className="p-6">
-                <p className="flex items-start gap-3 text-lead font-semibold text-ink">
-                  <MapPin size={22} strokeWidth={1.75} aria-hidden="true" className="mt-1 shrink-0 text-trim" />
-                  {l.display}, {l.county}.
-                </p>
-                <p className="mt-2 pl-[34px] text-ink-muted">
-                  {l.driveFromDC}. Directions are emailed when you book. {business.hours}.
-                </p>
-                <ul className="mt-4 flex gap-2 pl-[34px]">
-                  <li>
-                    <a href={business.links.facebook} target="_blank" rel="noopener noreferrer" aria-label="Shawn Knott Baseball Academy on Facebook (opens in a new tab)" className="grid size-11 place-items-center rounded-card border border-rule text-ink hover:border-trim hover:text-trim">
-                      <FacebookIcon />
-                    </a>
-                  </li>
-                  <li>
-                    <a href={business.links.instagram} target="_blank" rel="noopener noreferrer" aria-label="Shawn Knott Baseball Academy on Instagram (opens in a new tab)" className="grid size-11 place-items-center rounded-card border border-rule text-ink hover:border-trim hover:text-trim">
-                      <InstagramIcon />
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
+                id="plan-inline-title"
+                eyebrow="Plan My First Lesson"
+                title="Four taps, then one text."
+                lead={
+                  <p>
+                    Pick the player&rsquo;s age, the skill, what is going on and when. The plan goes to Coach Shawn as a text from
+                    your phone. Nothing is sent until you hit send.
+                  </p>
+                }
+              />
           </div>
-          <div className="lg:sticky lg:top-28 lg:self-start">
+          <div className="lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
             <Planner inline />
+          </div>
+          <div className="card overflow-hidden lg:col-start-1 lg:row-start-2 lg:self-start">
+            <div className="relative aspect-[4/3]">
+              <Photo name="barnExterior" fill sizes="(min-width: 1024px) 520px, 100vw" quality={75} className="object-cover" />
+            </div>
+            <div className="p-6">
+              <p className="flex items-start gap-3 text-lead font-semibold text-ink">
+                <MapPin size={22} strokeWidth={1.75} aria-hidden="true" className="mt-1 shrink-0 text-trim" />
+                {l.display}, {l.county}.
+              </p>
+              <p className="mt-2 pl-[34px] text-ink-muted">
+                {l.driveFromDC}. Directions are emailed when you book. {business.hours}.
+              </p>
+              <ul className="mt-4 flex gap-2 pl-[34px]">
+                <li>
+                  <a href={business.links.facebook} target="_blank" rel="noopener noreferrer" aria-label="Shawn Knott Baseball Academy on Facebook (opens in a new tab)" className="grid size-11 place-items-center rounded-card border border-rule text-ink hover:border-trim hover:text-trim">
+                    <FacebookIcon />
+                  </a>
+                </li>
+                <li>
+                  <a href={business.links.instagram} target="_blank" rel="noopener noreferrer" aria-label="Shawn Knott Baseball Academy on Instagram (opens in a new tab)" className="grid size-11 place-items-center rounded-card border border-rule text-ink hover:border-trim hover:text-trim">
+                    <InstagramIcon />
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>

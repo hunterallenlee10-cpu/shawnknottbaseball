@@ -41,6 +41,7 @@ export default function ArmCarePage() {
   return (
     <InnerPage
       page="armcare"
+      split
       photoPosition="object-[72%_45%] lg:object-[50%_45%]"
       intro={
         <p>

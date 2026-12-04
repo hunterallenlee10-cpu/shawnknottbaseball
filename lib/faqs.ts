@@ -198,6 +198,6 @@ export const contactFaqs: FaqItem[] = [
   },
   {
     q: "Why is there no street address?",
-    a: `Directions come with your booking confirmation. The barn is in ${l.display}, ${l.county}, ${l.driveFromDC.toLowerCase()}.`,
+    a: `Directions come with your booking confirmation. The barn is in ${l.display}, ${l.county}, about an hour from Washington, DC.`,
   },
 ];

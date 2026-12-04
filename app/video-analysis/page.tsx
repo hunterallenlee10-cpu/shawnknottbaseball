@@ -98,7 +98,7 @@ export default function VideoPage() {
             </div>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-card">
-            <Photo name="videoReview" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover object-[50%_35%]" />
+            <Photo name="hittraxScreen" fill sizes="(min-width: 1024px) 560px, 100vw" className="object-cover object-[50%_50%]" />
           </div>
         </div>
       </section>

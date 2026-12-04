@@ -81,7 +81,7 @@ export function InnerHeader({
       <div className="wrap pt-10 pb-10 lg:pb-14">
         <Breadcrumbs page={page} dark />
         <div className="mt-6">{h1(true)}</div>
-        <div className={`mt-5 text-lead text-barn ${split ? "max-w-[52ch]" : "max-w-[60ch]"}`}>{intro}</div>
+        <div className={`mt-5 text-lead text-barn ${split ? "max-w-[52ch] lg:max-w-[47%]" : "max-w-[60ch]"}`}>{intro}</div>
         {cta && (
           <div className="mt-7">
             <PlanButton plan={p.plan ?? ""} className="btn btn-primary on-board shadow-[inset_0_0_0_1px_oklch(95.3%_0.013_86.8/0.35)]" />

@@ -129,7 +129,7 @@ export default function CoachPage() {
             id="story-title"
             eyebrow="The story"
             title="Little League to the Orioles, and back home."
-            lead={<p>Every stop on the way, in his own record. The old photos are his.</p>}
+            lead={<p>Every stop on the way, from Little League to the Orioles minor leagues to the barn.</p>}
           />
           <Timeline moments={MOMENTS} />
         </div>
@@ -223,7 +223,7 @@ export default function CoachPage() {
             id="coaches-title"
             eyebrow="The coaches"
             title="Four coaches on the booking page."
-            lead={<p>Coach Shawn leads every program. The other coaches are listed on Swift when you book.</p>}
+            lead={<p>Coach Shawn and the coaches listed on Swift, where you pick a coach when you book.</p>}
           />
           {/* DRAFT: get last names, roles and photos for Coaches Barry, Logan and Troy. */}
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

@@ -36,6 +36,7 @@ export default function HittingPage() {
   return (
     <InnerPage
       page="hitting"
+      split
       photoPosition="object-[50%_55%]"
       intro={
         <p>
@@ -124,11 +125,10 @@ export default function HittingPage() {
           Hitting lessons cover baseball and fastpitch softball. Catching lessons cover baseball and softball catchers.
           Same barn, same technology, same one on one attention.
         </p>
-        <p>
+        <p className="flex flex-wrap gap-x-8">
           <PlanButton plan="softball" className="text-link inline-flex min-h-11 items-center">
             Plan a softball hitting lesson
           </PlanButton>
-          <span aria-hidden="true" className="mx-3 text-rule">|</span>
           <PlanButton plan="catching" className="text-link inline-flex min-h-11 items-center">
             Plan a catching lesson
           </PlanButton>

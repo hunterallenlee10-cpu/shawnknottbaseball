@@ -24,7 +24,7 @@ export function WhiteBarn() {
             Families train here from {business.towns.slice(0, 6).join(", ")}, and across{" "}
             {business.areaServed.slice(0, 2).map(keepTogether).join(", ")} and {business.areaServed[2]}.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap [&>*]:justify-center">
             <PlanButton />
             <a href={business.phone.tel} className="btn btn-ghost">
               <Phone size={18} strokeWidth={1.75} aria-hidden="true" />

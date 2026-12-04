@@ -13,8 +13,11 @@ export function FocusClearance() {
       const el = e.target as HTMLElement | null;
       if (!bar || !el || el === document.body || bar.contains(el) || el.closest("dialog")) return;
       if (getComputedStyle(bar).display === "none") return;
-      const overlap = el.getBoundingClientRect().bottom - bar.getBoundingClientRect().top + 16;
-      if (overlap > 0) window.scrollBy({ top: overlap, behavior: "instant" });
+      // Wait a frame: the browser's own focus scroll runs after this event.
+      requestAnimationFrame(() => {
+        const overlap = el.getBoundingClientRect().bottom - bar.getBoundingClientRect().top + 16;
+        if (overlap > 0) window.scrollBy({ top: overlap, behavior: "instant" });
+      });
     };
     document.addEventListener("focusin", onFocus);
     return () => document.removeEventListener("focusin", onFocus);
