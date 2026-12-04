@@ -20,6 +20,17 @@ for (const [name, viewport, mobile] of [
   for (const p of paths.length ? paths : ["/"]) {
     await page.goto(BASE + p, { waitUntil: "load" });
     await page.waitForTimeout(2200);
+    if (full) {
+      // Scroll through so lazy images load, then return to the top.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += 500) {
+          window.scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 120));
+        }
+        window.scrollTo(0, 0);
+      });
+      await page.waitForTimeout(800);
+    }
     const slug = p === "/" ? "home" : p.replace(/^\//, "").replace(/\//g, "-");
     await page.screenshot({ path: `${outDir}/${slug}-${name}${full ? "-full" : ""}.png`, fullPage: full });
   }

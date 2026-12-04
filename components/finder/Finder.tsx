@@ -35,7 +35,7 @@ export function Finder() {
     <div className="grid overflow-hidden rounded-card border border-rule bg-chalk shadow-lift lg:grid-cols-[1.05fr_1fr]">
       <form className="space-y-9 p-5 sm:p-8 lg:p-10" onSubmit={(e) => e.preventDefault()} aria-label="First Lesson Finder">
         <ProgressStitches done={done} />
-        <ChoiceGroup name="age" step={1} legend="Who is training?" options={AGE_OPTIONS} value={a.age} onChange={(age) => set({ age })} />
+        <ChoiceGroup name="age" step={1} legend="Who is training?" options={AGE_OPTIONS} value={a.age} onChange={(age) => set({ age })} cols="grid-cols-2" />
         <ChoiceGroup name="skill" step={2} legend="What are we working on?" options={FINDER_SKILLS} value={a.skill} onChange={(skill) => set({ skill })} />
         <ChoiceGroup name="concern" step={3} legend="What's going on right now?" options={CONCERN_OPTIONS} value={a.concern} onChange={(concern) => set({ concern })} />
         <ChoiceGroup name="timing" step={4} legend="When?" options={TIMING_OPTIONS} value={a.timing} onChange={(timing) => set({ timing })} cols="sm:grid-cols-1">
