@@ -18,8 +18,8 @@ export function InstagramIcon({ size = 22 }: { size?: number }) {
 /** A single V stitch, the site's divider mark. */
 export function StitchMark({ className = "" }: { className?: string }) {
   return (
-    <svg width="14" height="10" viewBox="0 0 14 10" aria-hidden="true" focusable="false" className={className}>
-      <path d="M2 1.5 L7 5 L2 8.5 M7 1.5 L12 5 L7 8.5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+    <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true" focusable="false" className={className}>
+      <path d="M1 6 H15 M4 1.5 L6 6 L4 10.5 M10 1.5 L12 6 L10 10.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

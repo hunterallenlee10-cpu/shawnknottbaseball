@@ -50,7 +50,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <StickyBar />
         <BackToTop />
         <PlannerHost />
-        <Analytics />
+        {/* Vercel serves the analytics script; locally it would only 404. */}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );
