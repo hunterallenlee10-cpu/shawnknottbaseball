@@ -57,7 +57,7 @@ export const pages: Record<PageKey, PageMeta> = {
       "Pitching, hitting, softball, catching, Arm Care Plus, HitTrax games and video analysis at a barn in Hollywood, MD. Pick your path and plan a first lesson.",
     eyebrow: "Baseball and softball training in Southern Maryland",
     headline: "Pick your path.",
-    photo: "medBall",
+    photo: "rackRows",
     header: "photo",
     parent: "home",
     lastModified: MOD,
