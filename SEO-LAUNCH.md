@@ -10,7 +10,7 @@ Run the guard. It lists every DRAFT comment, placeholder photo and `TODO: swap` 
 NEXT_PUBLIC_SITE_MODE=live node scripts/build-guard.mjs
 ```
 
-A live build fails until that list is empty. Each item is a question for Coach Shawn (street address, hours, towns, other coaches, career photos, video analysis prices, and so on).
+A live build fails until that list is empty. `ALLOW_DRAFTS=1` skips that failure for local live-mode Lighthouse runs only; never set it in Vercel. Each item is a question for Coach Shawn (street address, hours, towns, other coaches, career photos, video analysis prices, and so on).
 
 ## 2. Flip the switch
 

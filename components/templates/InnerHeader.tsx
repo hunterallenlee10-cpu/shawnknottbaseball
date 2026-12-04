@@ -1,4 +1,5 @@
 import { pages, type PageKey } from "@/lib/pages";
+import { photos } from "@/lib/photos";
 import { Photo } from "@/components/ui/Photo";
 import { PlanButton } from "@/components/ui/PlanButton";
 import { Breadcrumbs } from "./Breadcrumbs";
@@ -7,6 +8,16 @@ import { Breadcrumbs } from "./Breadcrumbs";
  * Inner page header: a 56svh photo header with the board gradient, or a calm chalk header.
  * The h1 holds the eyebrow (service and place) and the headline. Inner pages carry no signature motion.
  */
+/**
+ * On a tall phone screen the header is cropped from its height: a landscape photo needs a
+ * source about as wide as 110vh, a 3:4 portrait about 1.3 times the screen width.
+ */
+function headerSizes(name: (typeof pages)[PageKey]["photo"], split: boolean) {
+  const { width, height } = photos[name];
+  const phone = `(orientation: portrait) ${width > height ? "110vh" : "130vw"}, `;
+  return `${phone}${split ? "(min-width: 1024px) 46vw, " : ""}100vw`;
+}
+
 export function InnerHeader({
   page,
   intro,
@@ -55,7 +66,7 @@ export function InnerHeader({
           name={p.photo}
           fill
           preload
-          sizes={split ? "(orientation: portrait) 110vh, (min-width: 1024px) 46vw, 100vw" : "(orientation: portrait) 110vh, 100vw"}
+          sizes={headerSizes(p.photo, split)}
           className={`object-cover ${photoPosition}`}
         />
       </div>

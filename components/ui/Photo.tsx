@@ -21,7 +21,7 @@ export function Photo({
 }) {
   const p = photos[name];
   return fill ? (
-    <Image src={p.src} alt={alt ?? p.alt} fill sizes={sizes} quality={quality} preload={preload} className={className} />
+    <Image src={p.src} alt={alt ?? p.alt} fill sizes={sizes} quality={quality} preload={preload} fetchPriority={preload ? "high" : undefined} className={className} />
   ) : (
     <Image
       src={p.src}
@@ -31,6 +31,7 @@ export function Photo({
       sizes={sizes}
       quality={quality}
       preload={preload}
+      fetchPriority={preload ? "high" : undefined}
       className={className}
     />
   );
