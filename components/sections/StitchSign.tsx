@@ -44,7 +44,7 @@ function stitches() {
     pts.push({ t, s });
     prev = p;
   }
-  const STEP = 8.5;
+  const STEP = 9.5;
   const d: string[] = [];
   for (let at = 6; at < s - 3; at += STEP) {
     const t = pts.find((q) => q.s >= at)!.t;
@@ -52,7 +52,7 @@ function stitches() {
     const [tx, ty] = tangent(t);
     const [nx, ny] = [-ty, tx];
     // Like the badge: a fishbone of V stitches, arms nearly square to the seam, leaning back.
-    const back = 3.6, spread = 7.5;
+    const back = 3.8, spread = 8;
     d.push(
       `M${r(x - tx * back + nx * spread)} ${r(y - ty * back + ny * spread)}L${r(x)} ${r(y)}L${r(x - tx * back - nx * spread)} ${r(y - ty * back - ny * spread)}`,
     );
@@ -66,10 +66,10 @@ const STITCHES = stitches();
 export function StitchSign({ id = "hero" }: { id?: string }) {
   const maskId = `stitch-mask-${id}`;
   return (
-    <div className="relative h-[84px] w-full max-w-[560px] sm:h-[108px]" aria-hidden="true">
+    <div className="relative h-[96px] w-full max-w-[600px] sm:h-[120px]" aria-hidden="true">
       <svg
         viewBox={`0 0 ${W} ${H}`}
-        className="absolute bottom-[4px] left-0 h-auto w-[60%] overflow-visible text-stitch-on-board"
+        className="absolute bottom-[6px] left-0 h-auto w-[58%] overflow-visible text-stitch-on-board"
         focusable="false"
       >
         <defs>
@@ -88,8 +88,8 @@ export function StitchSign({ id = "hero" }: { id?: string }) {
           </mask>
         </defs>
         <g mask={`url(#${maskId})`} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
-          <path d={SEAM} strokeWidth={1.6} />
-          <path d={STITCHES} strokeWidth={2.1} />
+          <path d={SEAM} strokeWidth={2.2} />
+          <path d={STITCHES} strokeWidth={2.7} />
         </g>
       </svg>
       <Image
@@ -99,7 +99,7 @@ export function StitchSign({ id = "hero" }: { id?: string }) {
         height={photos.signature.height}
         sizes="(min-width: 640px) 290px, 190px"
         quality={75}
-        className="sign-reveal absolute right-[-2%] bottom-0 h-auto w-[46%] brightness-[1.25] saturate-[1.1]"
+        className="sign-reveal absolute bottom-[10px] left-[55%] h-auto w-[max(46%,175px)] brightness-[1.3] saturate-[1.1]"
       />
     </div>
   );

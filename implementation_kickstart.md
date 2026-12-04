@@ -41,7 +41,7 @@ Spacing: 8px grid, sections 120px desktop / 72px mobile.
 ## Build order
 - [x] Phase 0: assets, BUILD-SPEC.md, CLAUDE.md, git
 - [x] Phase 1: scaffold, versions, tokens, fonts, /dev/palette (screenshot and fix), nav, sticky phone bar, footer, home hero with Stitch and Sign
-- [ ] Review 1: fresh subagent scores the hero, one round of fixes
+- [x] Review 1: fresh subagent scores the hero, one round of fixes
 - [ ] Phase 2: Finder + lib/finder.ts + 5 unit tests, planner modal, wired to every button
 - [ ] Phase 3: rest of the home page
 - [ ] Phase 4: inner page template, /training, /pitching-lessons, /hitting-lessons, /arm-care-plus (lightbox), /hittrax-games, /video-analysis
@@ -71,3 +71,4 @@ Each phase ends with: `npm run check`, Playwright screenshots at 1440 and 375, f
 ## Phase notes
 - Phase 1: `npm run check` passes on `/` (one h1, no dashes, images sized, phone and email match, 404 returns 404). It fails only on the 11 routes not built yet, as expected. Three weakest things fixed after the first screenshots: (1) stitches read as arrows, redrawn as the badge's fishbone V stitches on a seam line; (2) desktop nav wrapped at 1440, now one line with a stacked Swift link; (3) hero text sat on a bright part of the photo, the board gradient now climbs higher on phones and leans in from the left on desktop, and the signature is larger and meets the seam.
 - Helpers: `scripts/serve.sh` restarts the production server, `scripts/shoot.mjs` takes screenshots at 1440 and 375.
+- Review 1 (fresh subagent, hero screenshots only): 72/100 (design 28/40, usability 23/30, creativity 14/20, content 7/10). Weakest: (1) Stitch and Sign end state too thin and the signature crossed the seam; (2) photo grade fought the copy and the phone image was soft; (3) primary button lacked contrast on the dark band. Fixed in one round: thicker seam and stitches, the signature now starts where the seam ends with a 175px floor on phones and clears the headline; a stronger left board gradient, desktop crop moved right for the stand-in photo, and `sizes` fixed for portrait screens (the soft phone image came from a source that was too small); a cream inset ring and lift on the primary. Not taken: recolouring his signature cream (the spec keeps it red), rewording the sub copy (spec copy), a flat tint over the photo (the spec forbids a flat veil), demoting the text button (the spec asks for a ghost button).
