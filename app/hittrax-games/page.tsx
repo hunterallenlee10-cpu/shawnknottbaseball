@@ -1,11 +1,14 @@
 import { CalendarDays, Users } from "lucide-react";
+import Link from "next/link";
 import { business } from "@/lib/business";
+import { byId } from "@/lib/testimonials";
 import { pageMetadata } from "@/lib/meta";
 import { hittraxFaqs } from "@/lib/faqs";
 import { Photo } from "@/components/ui/Photo";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { PlanButton } from "@/components/ui/PlanButton";
 import { SectionHead } from "@/components/ui/SectionHead";
+import { TestimonialCard } from "@/components/ui/TestimonialCard";
 import { InnerPage } from "@/components/templates/ProgramPage";
 
 export const metadata = pageMetadata("hittrax");
@@ -125,6 +128,21 @@ export default function HitTraxPage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="family-title" className="section bg-chalk">
+        <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <SectionHead id="family-title" eyebrow="From a Southern Maryland family" title="&ldquo;The barn is AWESOME too!&rdquo;" />
+          <div>
+            <TestimonialCard t={byId("collins")} full />
+            <p className="mt-4 text-label text-ink-muted">
+              From the SKB testimonials page.{" "}
+              <Link href="/results?filter=hitting" className="text-link">
+                More hitting results
+              </Link>
+            </p>
+          </div>
         </div>
       </section>
     </InnerPage>
