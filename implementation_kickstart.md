@@ -1,0 +1,73 @@
+# Implementation kickstart: Shawn Knott Baseball Academy
+
+Source of truth: `BUILD-SPEC.md`. This file holds the plan, the design tokens and the checklists, and gets ticked as phases finish.
+
+## Installed versions (printed at scaffold)
+Next.js 16.5.0, React 19.3.1, Tailwind CSS 4.3.5, Lighthouse 13.7.0 (via npx), Node 22.
+
+## Assets
+- All 30 Drive files are in `public/images/raw/` at full size (logos, signature, photos 02 to 29).
+- `01-barn-interior-long-view-band-work-BEST.jpg` was **not** in Drive. Temporary hero: `07-arm-care-lifting-area-wood-walls` with `// TODO: swap for 01 barn long view` in `lib/photos.ts`. Drop the file into `public/images/raw/` and flip `HERO_PHOTO` to swap.
+
+## Design tokens ("White Barn and Red Stitch")
+| Token | Hex | OKLCH | Role |
+|---|---|---|---|
+| barn | #F3EFE6 | oklch(95.3% 0.013 86.8) | Page background |
+| chalk | #FBF8F2 | oklch(98.0% 0.009 84.6) | Cards |
+| board | #231D18 | oklch(23.6% 0.013 61.9) | Dark lab bands |
+| ink | #1C1915 | oklch(21.5% 0.009 75.1) | Text on light |
+| ink-muted | #5C554B | oklch(45.3% 0.018 76.9) | Secondary text on light |
+| board-muted | #C9BFAE | | Secondary text on dark |
+| rule | #DCD4C4 | oklch(87.2% 0.023 84.6) | Hairlines |
+| trim | #8C2F3C | oklch(44.5% 0.126 15.7) | Primary |
+| trim-hover | #72232F | oklch(38.2% 0.111 15.2) | Primary hover |
+| stitch | #D7262E | oklch(56.9% 0.210 25.4) | Accent, graphics only |
+| stitch-on-board | #EF5A5F | | Accent on dark |
+| turf | #3E5A35 | oklch(43.5% 0.067 138.3) | Success |
+| error | #A61B1B | | Errors |
+| clay | #B4603F | | Decorative rules only |
+
+Tints: trim-50, trim-100, trim-700, board-800, board-900.
+Type: Big Shoulders Display (Google now serves it as "Big Shoulders" with an opsz axis; the Display cut is opsz 72, set through `--font-display--font-variation-settings`) 700/800/900, Public Sans 400/500/600. Scale: label, body, lead, h3, h2, h1, display (clamp values in spec section 3).
+Material: chalk cards, 1px rule, 4px radius, stitch tick on hover. Dark bands: board with 96px plank lines at 3%.
+Spacing: 8px grid, sections 120px desktop / 72px mobile.
+
+## Architecture
+- `lib/business.ts` facts, `lib/testimonials.ts`, `lib/pages.ts` metadata, `lib/finder.ts` logic (+ `lib/finder.test.ts`), `lib/photos.ts` photo map with alt text, `lib/site.ts` mode switch.
+- `components/sections/*` one file per section, `components/templates/*` inner page shell, `components/finder/*`, `components/planner/*`, `components/ui/*`.
+- Client components: Finder, Planner (dialog), rail controls, nav sheet, lightbox, back-to-top, copy button.
+- Planner opens from any `<button data-plan="...">` via a tiny event bus (`openPlanner(path)`), so server components can render plan buttons.
+
+## Build order
+- [x] Phase 0: assets, BUILD-SPEC.md, CLAUDE.md, git
+- [x] Phase 1: scaffold, versions, tokens, fonts, /dev/palette (screenshot and fix), nav, sticky phone bar, footer, home hero with Stitch and Sign
+- [ ] Review 1: fresh subagent scores the hero, one round of fixes
+- [ ] Phase 2: Finder + lib/finder.ts + 5 unit tests, planner modal, wired to every button
+- [ ] Phase 3: rest of the home page
+- [ ] Phase 4: inner page template, /training, /pitching-lessons, /hitting-lessons, /arm-care-plus (lightbox), /hittrax-games, /video-analysis
+- [ ] Phase 5: /coach-shawn, /the-barn, /results (filters), /first-lesson (print), /contact, 404
+- [ ] Phase 6: SEO switch, headers, metadata, JSON-LD, robots, sitemap, llms.txt, OG images, favicon, build guard, SEO-LAUNCH.md, remove /dev/palette
+- [ ] Phase 7: Lighthouse on production build, live then demo mode, headers proof
+- [ ] Review 2: fresh subagent re-scores screenshots and audits facts, one round of fixes
+- [ ] Phase 8: final checklist, commit, ready for GitHub and Vercel
+
+Each phase ends with: `npm run check`, Playwright screenshots at 1440 and 375, fix the three weakest things, commit, tick the box.
+
+## Final review checklist (spec section 10)
+- [ ] Hero sells the job. Stitch and Sign plays once, ends on the signature, headline and button never wait. 375px first screen shows eyebrow, headline, sub, primary button.
+- [ ] Named testimonial and Orioles photo inside the first two phone screens.
+- [ ] Finder correct for every combination, mouse, touch, keyboard. Five unit tests pass.
+- [ ] Every Plan button opens the planner with the right pre-select. Last step honest. Phone, text, Swift, form links work.
+- [ ] Every "Things only this business has" item is on the site.
+- [ ] Every nav link resolves. Each program page has its own photos, FAQ and testimonial.
+- [ ] Zero em dashes, zero `--`, zero stock or AI images, zero logos, zero invented facts, zero player names in alt text.
+- [ ] Two fonts, token colours only, motion only in hero and Finder.
+- [ ] Keyboard pass on home, Finder, planner. 200% zoom on home and /first-lesson.
+- [ ] 375px: no overflow, burger works, sticky bar never covers focus.
+- [ ] Demo mode: noindex meta + X-Robots-Tag on pages and images, no sitemap, no llms.txt, concept line. Live mode reverses, build fails on DRAFT.
+- [ ] OG images and favicon from his badge.
+- [ ] Lighthouse live SEO 100, others 90+, home and one page per type, mobile and desktop.
+
+## Phase notes
+- Phase 1: `npm run check` passes on `/` (one h1, no dashes, images sized, phone and email match, 404 returns 404). It fails only on the 11 routes not built yet, as expected. Three weakest things fixed after the first screenshots: (1) stitches read as arrows, redrawn as the badge's fishbone V stitches on a seam line; (2) desktop nav wrapped at 1440, now one line with a stacked Swift link; (3) hero text sat on a bright part of the photo, the board gradient now climbs higher on phones and leans in from the left on desktop, and the signature is larger and meets the seam.
+- Helpers: `scripts/serve.sh` restarts the production server, `scripts/shoot.mjs` takes screenshots at 1440 and 375.

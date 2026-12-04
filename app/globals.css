@@ -1,0 +1,390 @@
+@import "tailwindcss";
+
+/* "White Barn and Red Stitch". Every colour, font and size the site may use. */
+@theme {
+  --color-*: initial;
+  --color-barn: oklch(95.3% 0.013 86.8); /* #F3EFE6 page background, barn paint */
+  --color-chalk: oklch(98% 0.009 84.6); /* #FBF8F2 cards and raised surfaces */
+  --color-board: oklch(23.6% 0.013 61.9); /* #231D18 dark "inside the lab" bands */
+  --color-board-800: oklch(27% 0.015 62.7); /* #2C251F board tint for raised dark surfaces */
+  --color-board-900: oklch(20.1% 0.01 52.9); /* #1A1512 board shade */
+  --color-ink: oklch(21.5% 0.009 75.1); /* #1C1915 text on light */
+  --color-ink-muted: oklch(45.3% 0.018 76.9); /* #5C554B secondary text on light */
+  --color-board-muted: oklch(80.8% 0.026 81.1); /* #C9BFAE secondary text on dark */
+  --color-rule: oklch(87.2% 0.023 84.6); /* #DCD4C4 hairlines */
+  --color-trim: oklch(44.5% 0.126 15.7); /* #8C2F3C primary, barn trim red */
+  --color-trim-hover: oklch(38.2% 0.111 15.2); /* #72232F primary hover and pressed */
+  --color-trim-50: oklch(94.5% 0.015 12.4); /* #F7E9EA trim tint */
+  --color-trim-100: oklch(89% 0.03 10.1); /* #EED3D6 trim tint */
+  --color-trim-700: oklch(33.4% 0.096 15.1); /* #5E1C26 trim shade */
+  --color-stitch: oklch(56.9% 0.21 25.4); /* #D7262E accent, badge stitches. Graphics and large text only */
+  --color-stitch-on-board: oklch(66.5% 0.184 21.7); /* #EF5A5F stitch red on the dark band */
+  --color-turf: oklch(43.5% 0.067 138.3); /* #3E5A35 success */
+  --color-error: oklch(46.9% 0.174 27.2); /* #A61B1B form errors */
+  --color-clay: oklch(58.1% 0.118 41.6); /* #B4603F red clay, decorative rules only */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-*: initial;
+  --font-display: var(--font-big-shoulders), "Arial Narrow", sans-serif;
+  --font-display--font-variation-settings: "opsz" 72;
+  --font-body: var(--font-public-sans), system-ui, sans-serif;
+
+  --text-*: initial;
+  --text-label: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+  --text-label--line-height: 1.4;
+  --text-body: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-h3: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  --text-h3--line-height: 1.1;
+  --text-h2: clamp(2rem, 1.6rem + 1.8vw, 3.25rem);
+  --text-h2--line-height: 1;
+  --text-h1: clamp(2.75rem, 2rem + 3.6vw, 5.5rem);
+  --text-h1--line-height: 0.95;
+  --text-display: clamp(3.25rem, 2.2rem + 5vw, 7.5rem);
+  --text-display--line-height: 0.95;
+
+  --radius-*: initial;
+  --radius-sm: 2px;
+  --radius-card: 4px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+  --shadow-print: 0 1px 0 oklch(87.2% 0.023 84.6), 0 10px 24px -12px oklch(23.6% 0.013 61.9 / 0.35);
+  --shadow-lift: 0 18px 40px -24px oklch(23.6% 0.013 61.9 / 0.45);
+
+  --container-prose: 66ch;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  @media (max-width: 767px) {
+    /* The sticky phone bar is 56px plus the safe area. Focus never hides under it. */
+    html {
+      scroll-padding-bottom: calc(56px + env(safe-area-inset-bottom) + 16px);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: var(--color-barn);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  :where(a, button, summary, input, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-trim);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .on-board :where(a, button, summary, input, [tabindex]):focus-visible,
+  :where(a, button, summary, input, [tabindex]).on-board:focus-visible {
+    outline-color: var(--color-barn);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-trim-100);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 40px;
+    }
+  }
+  .section {
+    padding-block: 72px;
+  }
+  @media (min-width: 1024px) {
+    .section {
+      padding-block: 120px;
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 72;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: calc(var(--text-label) * 1.15);
+    line-height: 1.2;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 52px;
+    padding: 0.75rem 1.375rem;
+    border-radius: var(--radius-card);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      border-color 160ms ease,
+      transform 120ms ease;
+    cursor: pointer;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--color-trim);
+    color: var(--color-chalk);
+  }
+  .btn-primary:hover,
+  .btn-primary:active {
+    background: var(--color-trim-hover);
+  }
+  .btn-ghost-light {
+    border: 1.5px solid color-mix(in oklch, var(--color-barn) 80%, transparent);
+    color: var(--color-barn);
+  }
+  .btn-ghost-light:hover {
+    background: color-mix(in oklch, var(--color-barn) 12%, transparent);
+    border-color: var(--color-barn);
+  }
+  .btn-ghost {
+    border: 1.5px solid var(--color-ink);
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover {
+    background: var(--color-ink);
+    color: var(--color-chalk);
+  }
+  .btn-small {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    font-size: var(--text-label);
+  }
+
+  .text-link {
+    color: var(--color-trim);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+  .text-link:hover {
+    color: var(--color-trim-hover);
+    text-decoration-thickness: 2.5px;
+  }
+  .on-board .text-link {
+    color: var(--color-barn);
+    text-decoration-color: var(--color-stitch-on-board);
+  }
+
+  /* Pinned to the barn board: chalk card, 1px rule, square corners, a stitch tick on hover. */
+  .card {
+    position: relative;
+    background: var(--color-chalk);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-card);
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 22px;
+    height: 22px;
+    border-top: 3px solid var(--color-stitch);
+    border-left: 3px solid var(--color-stitch);
+    border-top-left-radius: var(--radius-card);
+    opacity: 0;
+    transition: opacity 160ms ease;
+    pointer-events: none;
+  }
+  .card:hover::before,
+  .card:focus-within::before {
+    opacity: 1;
+  }
+
+  /* Old scans as prints pinned to a board. */
+  .print-frame {
+    background: var(--color-chalk);
+    border: 1px solid var(--color-rule);
+    padding: 6px;
+    box-shadow: var(--shadow-print);
+  }
+
+  /* Dark lab bands: board colour with a faint vertical plank texture drawn in CSS. */
+  .plank {
+    background-color: var(--color-board);
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0 95px,
+      oklch(98% 0.009 84.6 / 0.03) 95px 96px
+    );
+    color: var(--color-barn);
+  }
+
+  /* Bottom-up board gradient over photos, never a flat grey veil. */
+  .photo-fade {
+    background: linear-gradient(
+      to top,
+      oklch(23.6% 0.013 61.9 / 0.85) 0%,
+      oklch(23.6% 0.013 61.9 / 0.55) 30%,
+      oklch(23.6% 0.013 61.9 / 0) 50%
+    );
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--color-rule);
+    background: var(--color-chalk);
+    border-radius: var(--radius-card);
+    padding: 0.5rem 0.875rem;
+    font-weight: 600;
+    font-size: var(--text-label);
+  }
+
+  .placeholder-photo {
+    display: grid;
+    place-items: center;
+    background:
+      repeating-linear-gradient(135deg, transparent 0 14px, oklch(87.2% 0.023 84.6 / 0.55) 14px 15px),
+      var(--color-chalk);
+    border: 1px dashed var(--color-ink-muted);
+    color: var(--color-ink-muted);
+    text-align: center;
+  }
+}
+
+/* Free scroll reveals: a 12px rise and fade, only where supported and motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Signature motion 1: Stitch and Sign (hero). Drawn state is the default. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.stitch-seen) .stitch-draw {
+    animation: stitch-draw 1100ms cubic-bezier(0.55, 0.1, 0.35, 1) 180ms both;
+  }
+  html:not(.stitch-seen) .sign-reveal {
+    animation: sign-reveal 500ms cubic-bezier(0.4, 0, 0.2, 1) 1250ms both;
+  }
+}
+@keyframes stitch-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sign-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Signature motion 2: Finder progress stitches, each draws in 200ms. */
+.progress-stitch path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .progress-stitch[data-on="true"] path {
+    animation: stitch-draw 200ms ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Native dialog for the planner. */
+dialog.planner::backdrop {
+  background: oklch(23.6% 0.013 61.9 / 0.6);
+  backdrop-filter: blur(2px);
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media print {
+  .no-print,
+  header[data-site-header],
+  footer[data-site-footer],
+  [data-sticky-bar] {
+    display: none !important;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+  .print-only-section {
+    break-inside: avoid;
+  }
+}
