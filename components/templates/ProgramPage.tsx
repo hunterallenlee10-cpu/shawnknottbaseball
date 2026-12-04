@@ -16,6 +16,7 @@ export function InnerPage({
   plan,
   planTitle,
   planText,
+  band,
   children,
 }: {
   page: PageKey;
@@ -27,6 +28,8 @@ export function InnerPage({
   plan?: Skill;
   planTitle: string;
   planText: React.ReactNode;
+  /** Replaces the plan band (the contact page ends on the home page's final band). */
+  band?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
@@ -34,7 +37,7 @@ export function InnerPage({
       <InnerHeader page={page} intro={intro} photoPosition={photoPosition} split={split} />
       {children}
       <FAQ items={faqs.map((f) => ({ q: f.q, a: <p>{f.a}</p> }))} title={faqTitle} />
-      <PlanBand plan={plan} title={planTitle} text={planText} />
+      {band ?? <PlanBand plan={plan} title={planTitle} text={planText} />}
     </>
   );
 }

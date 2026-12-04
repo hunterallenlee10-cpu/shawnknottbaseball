@@ -126,3 +126,78 @@ export const videoFaqs: FaqItem[] = [
     a: "Yes. In-person analysis is available at a different price for one or two skills, with limited availability.",
   },
 ];
+
+export const coachFaqs: FaqItem[] = [
+  {
+    q: "Did Coach Shawn play professionally?",
+    a: "Yes. He signed with the Baltimore Orioles as a free agent in 1992 and pitched for the Bluefield Orioles in Advanced Rookie Ball in 1992 and 1993, before an injury ended his career in 1993. That is the Orioles minor league system, not the major leagues.",
+  },
+  {
+    q: "What certifications does he hold?",
+    a: "He is Driveline Pitching Certified and Rapsodo Pitching Certified, with degrees in Sociology and Physical Education from the University of Maryland and an MA in Education from La Salle University.",
+  },
+  {
+    q: "Who else coaches at SKB?",
+    a: "Coach Barry, Coach Logan and Coach Troy are listed on the Swift booking page alongside Coach Shawn.",
+  },
+];
+
+export const barnFaqs: FaqItem[] = [
+  {
+    q: "Is the barn heated and cooled?",
+    a: "Dress in layers. The barn is warm in summer and cold in winter, so loose athletic clothes in layers work best.",
+  },
+  {
+    q: "Where exactly is it?",
+    a: `${l.display}, ${l.county}. ${l.driveFromDC}. ${l.directionsNote}`,
+  },
+  {
+    q: "Can parents and siblings come in?",
+    a: "Yes. Parents watch quietly and talk with the coach before or after the lesson. Siblings stay quiet and off the equipment, and everyone stays 6 feet back from the nets and cages.",
+  },
+];
+
+export const resultsFaqs: FaqItem[] = [
+  {
+    q: "Are these real reviews?",
+    a: "Yes. Every one is copied word for word from the testimonials on Coach Shawn's own site, trimmed only for length, with the names, towns and teams as he published them.",
+  },
+  {
+    q: "Where else can I read reviews?",
+    a: "On Facebook, where SKB shows 100% recommend (5 reviews).",
+  },
+  {
+    q: "How fast will my player improve?",
+    a: "Every athlete is different. Coach Shawn uses the first lesson to assess your player and explain what he sees and the outlook, so you know what it will take.",
+  },
+];
+
+export const firstLessonFaqs: FaqItem[] = [
+  {
+    q: "Do I have to fill out the form before the first lesson?",
+    a: "Yes. Every new player fills out the New Player Info Form first, then books on Swift.",
+  },
+  {
+    q: "How do I pay for the first lesson?",
+    a: `New customers pay online for the first lesson. ${business.policies.fee}`,
+  },
+  {
+    q: "What if we have to cancel?",
+    a: `${business.policies.cancel} ${business.policies.late}`,
+  },
+];
+
+export const contactFaqs: FaqItem[] = [
+  {
+    q: "What is the fastest way to reach Coach Shawn?",
+    a: `Call or text ${business.phone.display}, or email ${business.email}.`,
+  },
+  {
+    q: "What are your hours?",
+    a: "Training is by appointment, year round. Open times show in Swift when you book.",
+  },
+  {
+    q: "Why is there no street address?",
+    a: `Directions come with your booking confirmation. The barn is in ${l.display}, ${l.county}, ${l.driveFromDC.toLowerCase()}.`,
+  },
+];

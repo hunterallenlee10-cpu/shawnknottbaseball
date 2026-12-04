@@ -140,7 +140,7 @@ export const pages: Record<PageKey, PageMeta> = {
       "Coach Shawn Knott: St. Mary's County Little League, Leonardtown 1987 state champs, Maryland, the Orioles minor leagues, 15 years teaching PE. Meet your coach.",
     eyebrow: "Coach Shawn Knott, pitching and hitting coach in Hollywood, MD",
     headline: "From the Orioles system back to the barn.",
-    photo: "videoReview",
+    photo: "outdoorMound",
     header: "photo",
     parent: "home",
     lastModified: MOD,

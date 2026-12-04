@@ -128,6 +128,41 @@ export const business = {
     firstPay: "New customers pay online for the first lesson.",
   },
 
+  /** His playing career, from his own Meet Coach Shawn page. */
+  career: {
+    littleLeague: "St. Mary's County Little League, ages 7 to 18",
+    highSchool: "Leonardtown High School, CF and P, 1987 Maryland Class A State Champions",
+    hallOfFame: "Leonardtown High School Baseball Hall of Fame, inducted 2017",
+    juco: "Charles County Community College (now College of Southern Maryland), All Region Honorable Mention LF, 1989, led the team in home runs",
+    maryland: "University of Maryland, College Park, Division 1 (ACC), pitcher and outfielder, 1991 and 1992",
+    marylandNote: "In 1992, second all-time in single-season appearances",
+    signed: "Signed as a free agent by the Baltimore Orioles, RHP, 1992",
+    bluefield: "Bluefield Orioles, Advanced Rookie Ball, 1992 and 1993",
+    appalachian: "Member of the 1992 Appalachian League Champions",
+    albany: "Albany Polecats (GA), Class A spring training, 1993",
+    retired: "Retired due to injury, 1993",
+    printers: "Washington DC Printers, MD/VA/DC semi-pro",
+  },
+
+  /** His coaching and teaching, from his own pages. */
+  coaching: {
+    pe: "Physical Education teacher, St. Mary's County Public Schools, 2008 to 2023",
+    award: "Simon McNeely Award winner, 2014",
+    demoSchool: "Maryland Physical Education Demonstration School designation, Evergreen Elementary",
+    eleanorRoosevelt: "Pitching coach, Eleanor Roosevelt High School, 1993",
+    westmont: "Baseball Director and head pitching and hitting coach, Camp Westmont (PA), 2016 and 2017",
+    babeRuth: "Head coach, 2019 St. Mary's County Babe Ruth 12U All-Stars, Maryland State runner-up",
+    aces: "Head coach, Southern Maryland Aces 12U and Aces Baseball Club 13U, 2018 to 2020",
+    cba: "CBA 12U Open 2019 Tournament Champions",
+    education: [
+      "BA Sociology, University of Maryland, 1992",
+      "BS Physical Education, University of Maryland, 2008",
+      "MA in Education, La Salle University",
+    ],
+    coursework:
+      "Coursework in biomechanics, motor learning, exercise physiology, sports psychology, anatomy, and care and prevention of athletic injuries",
+  },
+
   // DRAFT: get last names, roles and photos.
   coaches: ["Coach Shawn", "Coach Barry", "Coach Logan", "Coach Troy"],
 } as const;

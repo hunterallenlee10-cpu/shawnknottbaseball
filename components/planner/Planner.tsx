@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ArrowLeft, Check, X } from "lucide-react";
 import {
   AGE_OPTIONS,
@@ -29,9 +29,19 @@ function firstStep(a: Answers): Step {
 /**
  * The First Lesson Planner: a native <dialog> (focus trap, Esc to close, scroll lock in CSS),
  * three tap-only steps, then an honest last step. Known answers are never asked again.
+ * With `inline`, the same flow renders as a card in the page (used on /contact).
  */
-export default function Planner({ initialSkill, onClosed }: { initialSkill?: Skill; onClosed: () => void }) {
+export default function Planner({
+  initialSkill,
+  onClosed,
+  inline = false,
+}: {
+  initialSkill?: Skill;
+  onClosed?: () => void;
+  inline?: boolean;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
   const heading = useRef<HTMLHeadingElement>(null);
   const [a, setA] = useState<Answers>(() => {
     const known = planStore.get();
@@ -43,8 +53,8 @@ export default function Planner({ initialSkill, onClosed }: { initialSkill?: Ski
 
   useEffect(() => {
     const d = ref.current;
-    if (d && !d.open) d.showModal();
-  }, []);
+    if (!inline && d && !d.open) d.showModal();
+  }, [inline]);
 
   useEffect(() => {
     if (firstRender.current) {
@@ -88,16 +98,8 @@ export default function Planner({ initialSkill, onClosed }: { initialSkill?: Ski
     summary: "Here's your first lesson.",
   };
 
-  return (
-    <dialog
-      ref={ref}
-      aria-labelledby="planner-title"
-      onClose={onClosed}
-      onClick={(e) => {
-        if (e.target === ref.current) ref.current?.close();
-      }}
-      className="planner fixed inset-x-0 bottom-0 m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-hidden rounded-t-[8px] bg-barn p-0 text-ink shadow-lift open:flex open:flex-col sm:inset-0 sm:m-auto sm:max-h-[88dvh] sm:max-w-[600px] sm:rounded-card"
-    >
+  const inner = (
+    <>
       <div className="flex shrink-0 items-center gap-2 border-b border-rule bg-barn px-4 py-3 sm:px-6">
         {n > 1 ? (
           <button type="button" onClick={back} className="inline-flex size-11 items-center justify-center rounded-card hover:bg-chalk" aria-label="Back to the previous step">
@@ -106,12 +108,16 @@ export default function Planner({ initialSkill, onClosed }: { initialSkill?: Ski
         ) : (
           <span className="size-11" aria-hidden="true" />
         )}
-        <p id="planner-title" className="flex-1 text-center font-display text-[1.375rem] leading-none font-extrabold">
+        <p id={titleId} className="flex-1 text-center font-display text-[1.375rem] leading-none font-extrabold">
           Plan My First Lesson
         </p>
-        <button type="button" onClick={() => ref.current?.close()} className="inline-flex size-11 items-center justify-center rounded-card hover:bg-chalk" aria-label="Close the planner">
-          <X size={22} strokeWidth={1.75} aria-hidden="true" />
-        </button>
+        {inline ? (
+          <span className="size-11" aria-hidden="true" />
+        ) : (
+          <button type="button" onClick={() => ref.current?.close()} className="inline-flex size-11 items-center justify-center rounded-card hover:bg-chalk" aria-label="Close the planner">
+            <X size={22} strokeWidth={1.75} aria-hidden="true" />
+          </button>
+        )}
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-6 pb-6 sm:px-8">
@@ -197,6 +203,28 @@ export default function Planner({ initialSkill, onClosed }: { initialSkill?: Ski
           </a>
         </p>
       </div>
+    </>
+  );
+
+  if (inline) {
+    return (
+      <div role="region" aria-labelledby={titleId} className="flex flex-col overflow-hidden rounded-card border border-rule bg-barn text-ink shadow-print">
+        {inner}
+      </div>
+    );
+  }
+
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby={titleId}
+      onClose={onClosed}
+      onClick={(e) => {
+        if (e.target === ref.current) ref.current?.close();
+      }}
+      className="planner fixed inset-x-0 bottom-0 m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-hidden rounded-t-[8px] bg-barn p-0 text-ink shadow-lift open:flex open:flex-col sm:inset-0 sm:m-auto sm:max-h-[88dvh] sm:max-w-[600px] sm:rounded-card"
+    >
+      {inner}
     </dialog>
   );
 }

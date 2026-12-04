@@ -103,7 +103,7 @@ while (queue.length) {
   for (const m of text.match(/\(\d{3}\)\s?\d{3}-\d{4}/g) || []) if (m !== PHONE) fail(path, `phone "${m}"`);
   for (const m of html.match(/href="tel:[^"]*"/g) || []) if (m !== `href="${TEL}"`) fail(path, `tel link ${m}`);
   for (const m of html.match(/href="sms:[^"]*"/g) || []) if (!m.startsWith(`href="${SMS}`)) fail(path, `sms link ${m.slice(0, 60)}`);
-  for (const m of decode(html).match(/[\w.+-]+@[\w-]+\.[\w.]+/g) || []) {
+  for (const m of decode(html).match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) || []) {
     if (m !== EMAIL && !/^noreply@|@\d|\.(png|jpg|webp|avif|js|css)$/.test(m)) fail(path, `email ${m}`);
   }
   if (/\b\d{3,5}\s+[A-Z][a-z]+\s+(Road|Rd|Lane|Ln|Street|St|Drive|Dr)\b/.test(text)) fail(path, "looks like a street address");
