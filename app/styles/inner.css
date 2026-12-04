@@ -1,0 +1,139 @@
+/* Inner page styles: long-form copy, the CSS phone frame, pinned prints and the checklist print sheet. Tokens come from globals.css. */
+
+/* Long-form copy on inner pages. */
+@layer components {
+  .prose-skb {
+    color: var(--color-ink);
+  }
+  .prose-skb > * + * {
+    margin-top: 1rem;
+  }
+  .prose-skb p.lead {
+    font-size: var(--text-lead);
+    line-height: 1.5;
+  }
+  .prose-skb ul.ticks {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .prose-skb ul.ticks li {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .prose-skb ul.ticks li::before {
+    content: "";
+    flex: none;
+    width: 12px;
+    height: 2px;
+    margin-top: 0.8em;
+    background: var(--color-clay);
+  }
+  .prose-skb blockquote {
+    border-left: 3px solid var(--color-clay);
+    padding-left: 1.25rem;
+    font-size: var(--text-lead);
+    line-height: 1.5;
+  }
+  .prose-skb a {
+    color: var(--color-trim);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .prose-skb h3 {
+    font-weight: 600;
+    font-size: var(--text-lead);
+    margin-bottom: 0.5rem;
+  }
+  .prose-skb ol.steps {
+    counter-reset: step;
+    display: grid;
+    gap: 0.875rem;
+  }
+  .prose-skb ol.steps > li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+  }
+  .prose-skb ol.steps > li::before {
+    content: counter(step);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-h3);
+    line-height: 1.1;
+    color: var(--color-trim);
+  }
+  .prose-skb .note {
+    border: 1px solid var(--color-rule);
+    background: var(--color-chalk);
+    border-radius: var(--radius-card);
+    padding: 1rem 1.25rem;
+  }
+}
+
+/* A phone drawn in CSS around the real markup screenshot on /video-analysis. */
+@layer components {
+  .phone-frame {
+    position: relative;
+    padding: 12px;
+    border-radius: 2.5rem;
+    background: var(--color-board);
+    box-shadow:
+      inset 0 0 0 2px var(--color-board-800),
+      var(--shadow-lift);
+  }
+  .phone-frame::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    width: 72px;
+    height: 20px;
+    translate: -50% 0;
+    border-radius: 999px;
+    background: var(--color-board-900);
+    z-index: 1;
+  }
+  .phone-frame img {
+    border-radius: 1.9rem;
+  }
+}
+
+/* A stitch-red pin at the top of a pinned print. */
+@layer components {
+  .pin {
+    position: relative;
+  }
+  .pin::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    translate: -50% 0;
+    border-radius: 999px;
+    background: radial-gradient(circle at 35% 35%, var(--color-stitch-on-board), var(--color-trim-700));
+    box-shadow: 0 2px 3px oklch(20.1% 0.01 52.9 / 0.35);
+    z-index: 1;
+  }
+}
+
+/* /first-lesson prints only its checklist card, in plain black on white. */
+@media print {
+  body:has(#print-checklist) main > *:not(#print-checklist),
+  body:has(#print-checklist) .skip-link {
+    display: none !important;
+  }
+  #print-checklist {
+    padding: 0 !important;
+    background: white !important;
+  }
+  #print-checklist * {
+    color: black !important;
+    box-shadow: none !important;
+  }
+  #print-checklist .check-box {
+    border: 1.5px solid black !important;
+  }
+}
