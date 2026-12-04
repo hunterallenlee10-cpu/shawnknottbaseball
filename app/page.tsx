@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { pageMetadata } from "@/lib/meta";
+import { academy } from "@/lib/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { homeFaqs } from "@/lib/faqs";
 import { HOME_RAIL } from "@/lib/testimonials";
 import { Hero } from "@/components/sections/Hero";
@@ -21,6 +23,7 @@ export const metadata = pageMetadata("home");
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={academy()} />
       <Hero />
       <ProofStrip />
       <FinderSection />

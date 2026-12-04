@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return wixRedirects.map(([source, destination]) => ({ source, destination, permanent: true }));
+    return wixRedirects.map(([source, destination]) => ({ source, destination, statusCode: 301 as const }));
   },
 };
 

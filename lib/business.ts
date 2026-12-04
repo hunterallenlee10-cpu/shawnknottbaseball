@@ -181,3 +181,6 @@ export function smsHref(body: string) {
 export function mailHref(subject: string, body: string) {
   return `mailto:${business.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
+
+/** Keeps "St. Mary's County" on one line when a list of places wraps. */
+export const keepTogether = (place: string) => place.replace(/^St\. /, "St.\u00a0");

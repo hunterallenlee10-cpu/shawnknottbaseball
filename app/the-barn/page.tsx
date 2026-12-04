@@ -1,6 +1,6 @@
 import { Droplets, Footprints, Ruler, Thermometer } from "lucide-react";
 import type { PhotoKey } from "@/lib/photos";
-import { business } from "@/lib/business";
+import { business, keepTogether } from "@/lib/business";
 import { pageMetadata } from "@/lib/meta";
 import { barnFaqs } from "@/lib/faqs";
 import { Photo } from "@/components/ui/Photo";
@@ -70,6 +70,10 @@ export default function BarnPage() {
               <p>
                 White walls, red trim and a gravel lot: {l.nickname}. {l.driveFromDC}, and{" "}
                 {l.directionsNote.charAt(0).toLowerCase() + l.directionsNote.slice(1)}
+              </p>
+              {/* DRAFT: confirm the towns he draws from */}
+              <p>
+                Families drive in from {business.towns.slice(0, -1).map(keepTogether).join(", ")} and {business.towns.at(-1)}.
               </p>
             </div>
             <div className="mt-8">

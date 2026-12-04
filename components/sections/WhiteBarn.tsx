@@ -1,5 +1,5 @@
 import { Phone } from "lucide-react";
-import { business } from "@/lib/business";
+import { business, keepTogether } from "@/lib/business";
 import { Photo } from "@/components/ui/Photo";
 import { PlanButton } from "@/components/ui/PlanButton";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -22,7 +22,7 @@ export function WhiteBarn() {
           {/* DRAFT: confirm the towns he draws from */}
           <p className="mt-4 max-w-prose text-ink-muted">
             Families train here from {business.towns.slice(0, 6).join(", ")}, and across{" "}
-            {business.areaServed.slice(0, 2).join(", ")} and {business.areaServed[2]}.
+            {business.areaServed.slice(0, 2).map(keepTogether).join(", ")} and {business.areaServed[2]}.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <PlanButton />
